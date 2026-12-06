@@ -1,14 +1,14 @@
 [project]
 name = "clovers"
-version = "0.5.1"
-description = ""
+dynamic = ["version"]
+description = "高度自定义的聊天平台 Python 异步机器人指令-响应插件框架"
 authors = [{ name = "KarisAya", email = "karisaya@foxmail.com" }]
 readme = "README.md"
 requires-python = ">=3.12,<4.0.0"
-dependencies = ["toml (>=0.10.2,<0.11.0)"]
-
-[dependency-groups]
-dev = ["pydoc-markdown>=4.8.2"]
+dependencies = ["toml"]
 
 [tool.setuptools.packages.find]
 include = ["clovers"]
+
+[tool.hatch.version]
+path = "clovers/__init__.py"
