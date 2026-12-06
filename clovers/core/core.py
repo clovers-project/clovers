@@ -258,11 +258,11 @@ class CloversCore(CloversCoreInterface):
         temp_event = None
         properties = {}
         for temp_batchs, batch_list in self._layers_queue:
-            temp_handles = [handle for batch in temp_batchs for handle in batch]
+            temp_handles = tuple(handle for batch in temp_batchs for handle in batch)
             if temp_handles:
                 temp_event = temp_event or Event(message, [], properties, self.adapter, extra)
                 blocks = await asyncio.gather(*(self.invoke_handler(handle, temp_event, extra) for handle in temp_handles))
-                blocks = [block for block in blocks if block is not None]
+                blocks = tuple(block for block in blocks if block is not None)
                 if blocks:
                     blk_p, blk_h = zip(*blocks)
                     count += len(blocks)
@@ -272,13 +272,15 @@ class CloversCore(CloversCoreInterface):
                         continue
             delay_fuse = False
             for handles in batch_list:
-                tasklist = (
+                tasklist = tuple(
                     self.invoke_handler(handle, Event(message, args, properties, self.adapter, extra), extra)
                     for handle in handles
                     if (args := handle.match(message)) is not None
                 )
+                if not tasklist:
+                    continue
                 blocks = await asyncio.gather(*tasklist)
-                blocks = [block for block in blocks if block]
+                blocks = tuple(block for block in blocks if block)
                 if blocks:
                     count += len(blocks)
                     if (True, True) in blocks:
