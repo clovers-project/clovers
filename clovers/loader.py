@@ -1,8 +1,7 @@
 from pathlib import Path
 from importlib import import_module
-from functools import partial
 from collections.abc import Iterable
-from ..logger import logger
+from .logger import logger
 
 
 def import_path(path: str | Path):
