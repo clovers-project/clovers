@@ -85,7 +85,7 @@ class Handle(BaseHandle):
 
         if not command:
             self.command = ""
-            self.match = self.match_none
+            self.match = self.match_all
         elif isinstance(command, str):
             self.patttrn = re.compile(command)
             self.command = self.patttrn.pattern
@@ -102,8 +102,8 @@ class Handle(BaseHandle):
             raise TypeError(f"Handle: {command} has an invalid type: {type(command)}")
 
     @staticmethod
-    def match_none(message: str):
-        return message.split()
+    def match_all(message: str):
+        return []
 
     def match_regex(self, message: str):
         if args := self.patttrn.match(message):
