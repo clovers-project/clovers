@@ -1,8 +1,14 @@
 import re
 import asyncio
+
+from .base import Coro, Info
+from .adapter import Event, Result
+
 from typing import Any
 from collections.abc import Callable, Iterable, Sequence
-from .base import Coro, Task, Info, Event, Result, EventHandler, BaseHandle
+
+type Task = Callable[[], Coro[None] | None]
+type EventHandler = Callable[[Event], Coro[Result | None]]
 
 type Matchable = str | Iterable[str] | re.Pattern[str] | None
 type RawEventHandler = Callable[[Any], Coro[Any | None]]
@@ -10,6 +16,26 @@ type RawTempEventHandler = Callable[[Any, TempHandle], Coro[Any | None]]
 
 type EventBuilder = Callable[[Event], Any]
 type ResultBuilder = Callable[[Any], Result | None]
+
+
+class BaseHandle(Info):
+    """插件任务基类
+
+    Attributes:
+        func (EventHandler): 处理器函数
+        properties (set[str]): 声明属性
+        block (tuple[bool, bool]): 是否阻止后续插件, 是否阻止后续任务
+    """
+
+    def __init__(
+        self,
+        properties: Iterable[str],
+        block: tuple[bool, bool],
+        func: EventHandler,
+    ):
+        self.properties = set(properties)
+        self.block = block
+        self.func = func
 
 
 class Handle(BaseHandle):
