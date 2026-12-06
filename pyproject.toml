@@ -7,8 +7,12 @@ readme = "README.md"
 requires-python = ">=3.12,<4.0.0"
 dependencies = ["toml"]
 
-[tool.setuptools.packages.find]
-include = ["clovers"]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [tool.hatch.version]
 path = "clovers/__init__.py"
+
+[tool.hatch.build]
+include = ["/clovers"]
