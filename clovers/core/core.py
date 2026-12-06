@@ -1,7 +1,7 @@
 import asyncio
 from abc import abstractmethod
 from .loader import ModuleLoader
-from .protocol import TypeProtocol
+from ..protocol import TypeProtocol
 from ..base import Coro, Info, Adapter, AdapterMethod, BaseHandle, Event
 from ..plugin import Handle, TempHandle, Plugin
 from ..logger import logger
@@ -18,7 +18,6 @@ class AdapterCore(Adapter, ModuleLoader[Adapter]):
     def __init__(self, name: str) -> None:
         Adapter.__init__(self, name)
         ModuleLoader.__init__(self, ["ADAPTER", "adapter", "__adapter__"], Adapter)
-        self.protocol = TypeProtocol()
 
     def register_send(self, method_name: str, func: AdapterMethod):
         if method_name in self.sends_lib:

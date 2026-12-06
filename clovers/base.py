@@ -2,6 +2,7 @@ from functools import wraps
 from abc import ABC, abstractmethod
 from typing import Any, Protocol
 from collections.abc import Callable, Coroutine, Iterable, Sequence
+from .protocol import TypeProtocol
 
 type Coro[T] = Coroutine[Any, Any, T]
 type AdapterMethod[T] = Callable[..., Coro[T]]
@@ -51,6 +52,7 @@ class Adapter(Info):
     calls_lib: AdapterMethodLib[Any]
 
     def __init__(self, name: str = "") -> None:
+        self.protocol = TypeProtocol()
         self.name: str = name
         """初始化方式"""
         self.sends_lib = {}
@@ -67,10 +69,12 @@ class Adapter(Info):
         }
 
     def register_call[T: AdapterMethod](self, method_name: str, func: T) -> T:
+        self.protocol.register_call(method_name, func)
         self.calls_lib[method_name] = kwfilter(func)
         return func
 
     def register_send[T: AdapterMethod[None]](self, method_name: str, func: T) -> T:
+        self.protocol.register_send(method_name, func)
         self.sends_lib[method_name] = kwfilter(func)
         return func
 

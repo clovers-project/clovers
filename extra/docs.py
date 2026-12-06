@@ -2,7 +2,6 @@ import subprocess
 import re
 from pathlib import Path
 
-
 result = subprocess.run(
     ["pydoc-markdown"],
     check=True,
