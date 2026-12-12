@@ -252,8 +252,6 @@ class CloversCore(CloversCoreInterface):
         Returns:
             int: 响应数量
         """
-        if not message:
-            return 0
         count = 0
         temp_event = None
         properties = {}
